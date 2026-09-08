@@ -97,7 +97,13 @@ async function generateUniqueCode() {
   } while (existing);
   return code;
 }
-
+app.get('/api/health', (req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    service: 'ClipVaults API',
+    timestamp: new Date().toISOString()
+  });
+});
 // Send API — upload files/text
 app.post('/api/send', upload.array('file'), async (req, res) => {
   const { text, maxReceivers, expiryMinutes } = req.body;
